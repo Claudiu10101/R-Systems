@@ -22,113 +22,105 @@ function CVUpload({ onAnalysisComplete }) {
 
   // Mock API response generator
   const generateMockResponse = async () => {
-    // Convert sample PDF to base64
+    // Fetch sample PDF as blob
     const response = await fetch(sampleCV);
-    const blob = await response.blob();
+    const pdfBlob = await response.blob();
 
-    return new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        const base64data = reader.result.split(",")[1];
-
-        resolve({
-          fileName: file.name,
-          overallScore: 75,
-          companyAffinityScore: 82,
-          companyInfo: companyInfo,
-          modifiedPdfBase64: base64data,
-          sections: [
-            {
-              title: "Professional Summary",
-              generalScore: 85,
-              companyScore: 90,
-              generalFeedback:
-                "Strong professional summary with clear career objectives.",
-              companyFeedback:
-                "Excellent alignment with startup culture and React development experience highlighted.",
-              generalSuggestions: [
-                "Consider adding specific achievements",
-                "Quantify your impact where possible",
-              ],
-              companySuggestions: [
-                "Emphasize startup experience more prominently",
-                "Add specific React project examples",
-              ],
-            },
-            {
-              title: "Work Experience",
-              generalScore: 80,
-              companyScore: 88,
-              generalFeedback: "Good work history with relevant positions.",
-              companyFeedback:
-                "Strong tech background with relevant React and JavaScript experience.",
-              generalSuggestions: [
-                "Add more quantifiable results",
-                "Use action verbs consistently",
-              ],
-              companySuggestions: [
-                "Highlight agile/startup methodologies used",
-                "Showcase team collaboration in fast-paced environments",
-              ],
-            },
-            {
-              title: "Education",
-              generalScore: 90,
-              companyScore: 85,
-              generalFeedback:
-                "Excellent educational background clearly presented.",
-              companyFeedback:
-                "Solid educational foundation, though practical experience matters more for this role.",
-              generalSuggestions: [
-                "Consider adding relevant coursework",
-                "Include GPA if above 3.5",
-              ],
-              companySuggestions: [
-                "Add any bootcamps or online certifications",
-                "Mention computer science or web development courses",
-              ],
-            },
-            {
-              title: "Skills",
-              generalScore: 65,
-              companyScore: 78,
-              generalFeedback: "Skills section needs improvement.",
-              companyFeedback:
-                "Good match for React development, but could be better organized.",
-              generalSuggestions: [
-                "Add more technical skills",
-                "Organize skills by category",
-                "Include proficiency levels",
-              ],
-              companySuggestions: [
-                "Prioritize React, TypeScript, and modern frameworks",
-                "Add relevant tools like Redux, Next.js, GraphQL",
-                "Include startup-relevant skills (MVP development, etc.)",
-              ],
-            },
-            {
-              title: "Formatting & Structure",
-              generalScore: 70,
-              companyScore: 75,
-              generalFeedback: "Decent formatting but could be improved.",
-              companyFeedback:
-                "Format works well for tech roles, modern and clean.",
-              generalSuggestions: [
-                "Ensure consistent spacing",
-                "Use bullet points effectively",
-                "Check for typos",
-              ],
-              companySuggestions: [
-                "Consider a more modern tech-focused template",
-                "Add a GitHub/portfolio link prominently",
-                "Use a single-column layout for ATS compatibility",
-              ],
-            },
+    return {
+      fileName: file.name,
+      overallScore: 75,
+      companyAffinityScore: 82,
+      companyInfo: companyInfo,
+      modifiedPdfBlob: pdfBlob,
+      sections: [
+        {
+          title: "Professional Summary",
+          generalScore: 85,
+          companyScore: 90,
+          generalFeedback:
+            "Strong professional summary with clear career objectives.",
+          companyFeedback:
+            "Excellent alignment with startup culture and React development experience highlighted.",
+          generalSuggestions: [
+            "Consider adding specific achievements",
+            "Quantify your impact where possible",
           ],
-        });
-      };
-      reader.readAsDataURL(blob);
-    });
+          companySuggestions: [
+            "Emphasize startup experience more prominently",
+            "Add specific React project examples",
+          ],
+        },
+        {
+          title: "Work Experience",
+          generalScore: 80,
+          companyScore: 88,
+          generalFeedback: "Good work history with relevant positions.",
+          companyFeedback:
+            "Strong tech background with relevant React and JavaScript experience.",
+          generalSuggestions: [
+            "Add more quantifiable results",
+            "Use action verbs consistently",
+          ],
+          companySuggestions: [
+            "Highlight agile/startup methodologies used",
+            "Showcase team collaboration in fast-paced environments",
+          ],
+        },
+        {
+          title: "Education",
+          generalScore: 90,
+          companyScore: 85,
+          generalFeedback:
+            "Excellent educational background clearly presented.",
+          companyFeedback:
+            "Solid educational foundation, though practical experience matters more for this role.",
+          generalSuggestions: [
+            "Consider adding relevant coursework",
+            "Include GPA if above 3.5",
+          ],
+          companySuggestions: [
+            "Add any bootcamps or online certifications",
+            "Mention computer science or web development courses",
+          ],
+        },
+        {
+          title: "Skills",
+          generalScore: 65,
+          companyScore: 78,
+          generalFeedback: "Skills section needs improvement.",
+          companyFeedback:
+            "Good match for React development, but could be better organized.",
+          generalSuggestions: [
+            "Add more technical skills",
+            "Organize skills by category",
+            "Include proficiency levels",
+          ],
+          companySuggestions: [
+            "Prioritize React, TypeScript, and modern frameworks",
+            "Add relevant tools like Redux, Next.js, GraphQL",
+            "Include startup-relevant skills (MVP development, etc.)",
+          ],
+        },
+        {
+          title: "Formatting & Structure",
+          generalScore: 70,
+          companyScore: 75,
+          generalFeedback: "Decent formatting but could be improved.",
+          companyFeedback:
+            "Format works well for tech roles, modern and clean.",
+          generalSuggestions: [
+            "Ensure consistent spacing",
+            "Use bullet points effectively",
+            "Check for typos",
+          ],
+          companySuggestions: [
+            "Consider a more modern tech-focused template",
+            "Add a GitHub/portfolio link prominently",
+            "Use a single-column layout for ATS compatibility",
+          ],
+        },
+      ],
+    };
   };
 
   const handleDragEnter = (e) => {
@@ -223,31 +215,34 @@ function CVUpload({ onAnalysisComplete }) {
           return;
         }
 
-        result = await response.json();
+        // Check if response is multipart/form-data (JSON + binary PDF)
+        const contentType = response.headers.get("content-type");
+
+        if (contentType && contentType.includes("multipart/form-data")) {
+          // Handle multipart response (JSON data + PDF file)
+          const formData = await response.formData();
+          const dataText = await formData.get("data").text();
+          result = JSON.parse(dataText);
+
+          // Get PDF blob directly
+          const pdfBlob = formData.get("pdf");
+          if (pdfBlob) {
+            result.modifiedPdfBlob = pdfBlob;
+          }
+        } else {
+          // Handle regular JSON response
+          result = await response.json();
+        }
       }
 
       showToast("CV uploaded successfully! Analyzing...", "success");
       console.log("Upload result:", result);
 
-      // Convert base64 PDF to blob URL
+      // Create blob URL from PDF blob
       let modifiedPdfUrl = null;
 
-      if (result.modifiedPdfBase64) {
-        // Remove data URI prefix if present (data:application/pdf;base64,)
-        const base64Data =
-          result.modifiedPdfBase64.split(",")[1] || result.modifiedPdfBase64;
-
-        // Decode base64 to binary
-        const byteCharacters = atob(base64Data);
-        const byteNumbers = new Array(byteCharacters.length);
-        for (let i = 0; i < byteCharacters.length; i++) {
-          byteNumbers[i] = byteCharacters.charCodeAt(i);
-        }
-        const byteArray = new Uint8Array(byteNumbers);
-
-        // Create blob and generate URL
-        const blob = new Blob([byteArray], { type: "application/pdf" });
-        modifiedPdfUrl = URL.createObjectURL(blob);
+      if (result.modifiedPdfBlob) {
+        modifiedPdfUrl = URL.createObjectURL(result.modifiedPdfBlob);
       }
 
       // Navigate to results
