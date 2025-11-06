@@ -28,96 +28,108 @@ function CVUpload({ onAnalysisComplete }) {
 
     return {
       fileName: file.name,
-      overallScore: 75,
-      companyAffinityScore: 82,
       companyInfo: companyInfo,
       modifiedPdfBlob: pdfBlob,
+      overallScore: 90,
       sections: [
         {
-          title: "Professional Summary",
+          title: "Contact Information",
           generalScore: 85,
-          companyScore: 90,
+          companyScore: null,
           generalFeedback:
-            "Strong professional summary with clear career objectives.",
-          companyFeedback:
-            "Excellent alignment with startup culture and React development experience highlighted.",
+            "The contact information is mostly complete and professional. It includes mobile, email, LinkedIn, and GitHub, which is excellent for a technical role.",
+          companyFeedback: null,
           generalSuggestions: [
-            "Consider adding specific achievements",
-            "Quantify your impact where possible",
+            "Consider customizing your LinkedIn URL to remove the numbers at the end (e.g., `linkedin.com/in/andrei-sebastian-duta`) for a cleaner look.",
+            "Ensure your city and country are consistently placed. They appear in the header above the 'Summary' section, but traditionally belong closer to the direct contact details or are implied by the university location for students.",
           ],
-          companySuggestions: [
-            "Emphasize startup experience more prominently",
-            "Add specific React project examples",
-          ],
+          companySuggestions: [],
         },
         {
-          title: "Work Experience",
-          generalScore: 80,
-          companyScore: 88,
-          generalFeedback: "Good work history with relevant positions.",
-          companyFeedback:
-            "Strong tech background with relevant React and JavaScript experience.",
+          title: "Top Skills",
+          generalScore: 95,
+          companyScore: null,
+          generalFeedback:
+            "The 'Top Skills' section highlights very strong and relevant technical competencies, particularly Kubernetes, GCP, and Reverse Engineering, which are in high demand.",
+          companyFeedback: null,
           generalSuggestions: [
-            "Add more quantifiable results",
-            "Use action verbs consistently",
+            "Consider expanding this section to include other key technologies mentioned throughout your resume, such as specific programming languages (Python, C++, C#), frameworks (Flask, ASP.Net), or ML libraries (scikit-learn, PyTorch). This could be done by merging with the 'Technical Summary' or creating a more comprehensive 'Skills' section.",
+            "Categorize skills (e.g., 'Cloud/DevOps', 'Programming Languages', 'ML/AI', 'Web Frameworks') for easier readability if you decide to expand it significantly.",
           ],
-          companySuggestions: [
-            "Highlight agile/startup methodologies used",
-            "Showcase team collaboration in fast-paced environments",
+          companySuggestions: [],
+        },
+        {
+          title: "Languages",
+          generalScore: 90,
+          companyScore: null,
+          generalFeedback:
+            "This section clearly lists your language proficiencies, with 'Engleză (Full Professional)' being particularly valuable.",
+          companyFeedback: null,
+          generalSuggestions: [],
+          companySuggestions: [],
+        },
+        {
+          title: "Certifications",
+          generalScore: 85,
+          companyScore: null,
+          generalFeedback:
+            "Your certifications, especially the Cambridge English Certificate C2 and technical certifications like CCNA 1 and Database Programming, demonstrate initiative and foundational knowledge.",
+          companyFeedback: null,
+          generalSuggestions: [
+            "If you have dates for when these certifications were obtained, consider adding them to provide context on their recency.",
           ],
+          companySuggestions: [],
+        },
+        {
+          title: "Summary",
+          generalScore: 95,
+          companyScore: null,
+          generalFeedback:
+            "This is an exceptionally strong summary. It's concise, impactful, and immediately highlights key achievements and strengths. The use of quantifiable results (sub-7% error, FTC World Championship, Kubernetes for hundreds of users) makes it very compelling.",
+          companyFeedback: null,
+          generalSuggestions: [
+            "Ensure the 'FTC World Championship' achievement is briefly elaborated on in a projects/experience section if it's not already, or confirm it was a team achievement where your role was significant.",
+          ],
+          companySuggestions: [],
+        },
+        {
+          title: "Technical Summary",
+          generalScore: 95,
+          companyScore: null,
+          generalFeedback:
+            "This section provides an excellent, at-a-glance overview of your technical stack and areas of expertise. It's very effective in quickly communicating your capabilities.",
+          companyFeedback: null,
+          generalSuggestions: [
+            "Consider combining this with the 'Top Skills' section into a single, comprehensive 'Skills' section if you need to save space, using bullet points or categories for readability.",
+          ],
+          companySuggestions: [],
+        },
+        {
+          title: "Experience",
+          generalScore: 95,
+          companyScore: null,
+          generalFeedback:
+            "Your experience section is outstanding for a student. Each role showcases significant technical depth, quantifiable achievements, and real-world impact. The diversity of experiences, from co-founding a startup to interning at CrowdStrike and Softwire, is highly impressive.",
+          companyFeedback: null,
+          generalSuggestions: [
+            "For the 'Co-Founder' role, clarify the company name 'you'll get it.' If this is a placeholder, replace it with the actual company name. If it is the actual name, consider adding a brief descriptor to provide more context.",
+            "While the content is strong, the resume currently spans 3 pages. For a student, aiming for a 1-2 page resume is critical. Review each bullet point for conciseness; can any be combined or rephrased to be shorter without losing impact? Focus on the most impressive results and skills.",
+            "Ensure consistent formatting for bullet points and spacing between jobs to optimize for space if reducing length.",
+          ],
+          companySuggestions: [],
         },
         {
           title: "Education",
           generalScore: 90,
-          companyScore: 85,
+          companyScore: null,
           generalFeedback:
-            "Excellent educational background clearly presented.",
-          companyFeedback:
-            "Solid educational foundation, though practical experience matters more for this role.",
+            "This section clearly lists your academic journey, including your current studies and an valuable Erasmus exchange program. The international experience adds an extra layer of appeal.",
+          companyFeedback: null,
           generalSuggestions: [
-            "Consider adding relevant coursework",
-            "Include GPA if above 3.5",
+            "If your GPA is strong (e.g., 3.5/4.0 or equivalent), consider adding it. Otherwise, omit it.",
+            "You could list any relevant coursework, academic projects, or honors/awards if you have space, especially if they align with the roles you're seeking.",
           ],
-          companySuggestions: [
-            "Add any bootcamps or online certifications",
-            "Mention computer science or web development courses",
-          ],
-        },
-        {
-          title: "Skills",
-          generalScore: 65,
-          companyScore: 78,
-          generalFeedback: "Skills section needs improvement.",
-          companyFeedback:
-            "Good match for React development, but could be better organized.",
-          generalSuggestions: [
-            "Add more technical skills",
-            "Organize skills by category",
-            "Include proficiency levels",
-          ],
-          companySuggestions: [
-            "Prioritize React, TypeScript, and modern frameworks",
-            "Add relevant tools like Redux, Next.js, GraphQL",
-            "Include startup-relevant skills (MVP development, etc.)",
-          ],
-        },
-        {
-          title: "Formatting & Structure",
-          generalScore: 70,
-          companyScore: 75,
-          generalFeedback: "Decent formatting but could be improved.",
-          companyFeedback:
-            "Format works well for tech roles, modern and clean.",
-          generalSuggestions: [
-            "Ensure consistent spacing",
-            "Use bullet points effectively",
-            "Check for typos",
-          ],
-          companySuggestions: [
-            "Consider a more modern tech-focused template",
-            "Add a GitHub/portfolio link prominently",
-            "Use a single-column layout for ATS compatibility",
-          ],
+          companySuggestions: [],
         },
       ],
     };
@@ -221,7 +233,9 @@ function CVUpload({ onAnalysisComplete }) {
         if (contentType && contentType.includes("multipart/form-data")) {
           // Handle multipart response (JSON data + PDF file)
           const formData = await response.formData();
-          const dataText = await formData.get("data").text();
+
+          // Get the JSON data (it's a string, not a blob)
+          const dataText = formData.get("data");
           result = JSON.parse(dataText);
 
           // Get PDF blob directly
