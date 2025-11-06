@@ -1,0 +1,389 @@
+.cv-analysis-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+}
+
+.analysis-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.analysis-header h1 {
+  font-size: 2.5rem;
+  color: #1a1a1a;
+  margin-bottom: 15px;
+  font-weight: 700;
+  text-shadow: 
+    -1px -1px 0 #fff,
+    1px -1px 0 #fff,
+    -1px 1px 0 #fff,
+    1px 1px 0 #fff;
+}
+
+.analyzed-file {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.file-icon-small {
+  width: 24px;
+  height: 24px;
+  color: #ef4444;
+}
+
+/* Two-column layout for analysis content and PDF viewer */
+.analysis-content-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  max-width: 1800px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.analysis-left-panel {
+  min-width: 0; /* Prevents grid blowout */
+}
+
+.analysis-right-panel {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  max-height: calc(100vh);
+}
+
+.overall-score-section {
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.overall-score-section h2 {
+  text-align: center;
+  font-size: 2rem;
+  color: #1a1a1a;
+  margin-bottom: 30px;
+  font-weight: 600;
+  text-shadow: 
+    -1px -1px 0 #fff,
+    1px -1px 0 #fff,
+    -1px 1px 0 #fff,
+    1px 1px 0 #fff;
+}
+
+.detailed-analysis {
+  margin-bottom: 40px;
+}
+
+.analysis-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.analysis-toggle > h2 {
+  font-size: 2rem;
+  color: #1a1a1a;
+  margin: 0;
+  font-weight: 600;
+  text-shadow: 
+    -1px -1px 0 #fff,
+    1px -1px 0 #fff,
+    -1px 1px 0 #fff,
+    1px 1px 0 #fff;
+}
+
+.toggle-buttons {
+  display: flex;
+  gap: 10px;
+  background: #f3f4f6;
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.toggle-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.toggle-button:hover {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.toggle-button.active {
+  background: white;
+  color: #1a1a1a;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.toggle-button.active:first-child {
+  color: #10b981;
+}
+
+.toggle-button.active:last-child {
+  color: #3b82f6;
+}
+
+.toggle-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.detailed-analysis > h2 {
+  font-size: 2rem;
+  color: #1a1a1a;
+  margin-bottom: 25px;
+  font-weight: 600;
+  text-shadow: 
+    -1px -1px 0 #fff,
+    1px -1px 0 #fff,
+    -1px 1px 0 #fff,
+    1px 1px 0 #fff;
+}
+
+.analysis-sections {
+  display: grid;
+  gap: 20px;
+}
+
+.analysis-card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.analysis-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #f3f4f6;
+}
+
+.card-header h3 {
+  font-size: 1.5rem;
+  color: #1a1a1a;
+  margin: 0;
+  font-weight: 600;
+}
+
+.card-score {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.score-badge {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  min-width: 60px;
+  text-align: center;
+}
+
+.grade-badge {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  min-width: 50px;
+  text-align: center;
+}
+
+.card-body {
+  margin-bottom: 15px;
+}
+
+.feedback {
+  margin-bottom: 20px;
+}
+
+.feedback h4,
+.suggestions h4 {
+  font-size: 1.1rem;
+  color: #374151;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.feedback p {
+  color: #6b7280;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.suggestions ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #6b7280;
+}
+
+.suggestions li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.section-score-bar {
+  height: 8px;
+  background-color: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.section-score-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s ease-out;
+}
+
+.analysis-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.download-button,
+.new-analysis-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.download-button {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.download-button:hover {
+  background-color: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(59, 130, 246, 0.3);
+}
+
+.new-analysis-button {
+  background-color: #10b981;
+  color: white;
+}
+
+.new-analysis-button:hover {
+  background-color: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(16, 185, 129, 0.3);
+}
+
+.button-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+  .analysis-content-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .analysis-right-panel {
+    position: relative;
+    top: auto;
+    height: 600px;
+  }
+
+  .scores-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .cv-analysis-container {
+    padding: 20px 15px;
+  }
+
+  .analysis-header h1 {
+    font-size: 2rem;
+  }
+
+  .overall-score-section {
+    padding: 25px 20px;
+  }
+
+  .overall-score-section h2,
+  .detailed-analysis > h2 {
+    font-size: 1.5rem;
+  }
+
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .card-header h3 {
+    font-size: 1.3rem;
+  }
+
+  .score-badge,
+  .grade-badge {
+    font-size: 1.2rem;
+    padding: 6px 12px;
+  }
+
+  .analysis-actions {
+    flex-direction: column;
+  }
+
+  .download-button,
+  .new-analysis-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .analysis-right-panel {
+    height: 500px;
+  }
+}
